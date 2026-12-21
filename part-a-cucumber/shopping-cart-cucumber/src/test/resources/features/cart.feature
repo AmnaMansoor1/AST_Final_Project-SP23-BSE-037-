@@ -30,24 +30,24 @@ Feature: Shopping Cart
 
 
   Scenario: Empty cart has zero total
-    Then the cart total should be 0.00
+    Then the cart total should be $0.00
 
 
   Scenario: Calculate subtotal of mixed items
     When the customer adds 2 "Pen"
     And the customer adds 1 "Notebook"
     And the customer adds 1 "Backpack"
-    Then the cart subtotal should be 49.00
+    Then the cart subtotal should be $49.00
 
 
   Scenario: Charge shipping for a small order
     When the customer adds 2 "Pen"
-    Then the shipping cost should be 5.00
+    Then the shipping cost should be $5.00
 
 
   Scenario: Give free shipping for an eligible order
     When the customer adds 2 "Backpack"
-    Then the shipping cost should be 0.00
+    Then the shipping cost should be $0.00
 
 
   Scenario: Reject zero quantity
@@ -93,4 +93,4 @@ Feature: Shopping Cart
       | Notebook | 1        |
       | Backpack | 1        |
 
-    Then the cart subtotal should be 49.00
+    Then the cart subtotal should be $49.00

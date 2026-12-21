@@ -5,6 +5,8 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.cucumber.datatable.DataTable;
+import io.cucumber.java.ParameterType;
+
 
 import java.util.List;
 import java.util.Map;
@@ -20,6 +22,13 @@ public class CartSteps {
     // Constructor injection: PicoContainer supplies World
     public CartSteps(World world) {
         this.world = world;
+    }
+    @ParameterType("\\$\\d+\\.\\d{2}")
+    public BigDecimal money(String amount) {
+
+        String numericValue = amount.substring(1);
+
+        return new BigDecimal(numericValue);
     }
 
     // Given: Verify that a fresh empty cart exists
@@ -81,21 +90,30 @@ public class CartSteps {
     }
 
     // Then: Verify subtotal
-    @Then("the cart subtotal should be {double}")
-    public void theCartSubtotalShouldBe(double expectedSubtotal) {
-        assertAmountEquals(expectedSubtotal, world.getCart().getSubtotal());
+    @Then("the cart subtotal should be {money}")
+    public void theCartSubtotalShouldBe(BigDecimal expectedSubtotal) {
+
+        BigDecimal actual = world.getCart().getSubtotal();
+
+        assertMoneyEquals(expectedSubtotal, actual);
     }
 
     // Then: Verify total
-    @Then("the cart total should be {double}")
-    public void theCartTotalShouldBe(double expectedTotal) {
-        assertAmountEquals(expectedTotal, world.getCart().getTotal());
+    @Then("the cart total should be {money}")
+    public void theCartTotalShouldBe(BigDecimal expectedTotal) {
+
+        BigDecimal actual = world.getCart().getTotal();
+
+        assertMoneyEquals(expectedTotal, actual);
     }
 
     // Then: Verify shipping
-    @Then("the shipping cost should be {double}")
-    public void theShippingCostShouldBe(double expectedShipping) {
-        assertAmountEquals(expectedShipping, world.getCart().getShippingCost());
+    @Then("the shipping cost should be {money}")
+    public void theShippingCostShouldBe(BigDecimal expectedShipping) {
+
+        BigDecimal actual = world.getCart().getShippingCost();
+
+        assertMoneyEquals(expectedShipping, actual);
     }
 
     // Then: Verify exact exception message
@@ -114,14 +132,13 @@ public class CartSteps {
     }
 
     // Helper method for BigDecimal comparisons
-    private void assertAmountEquals(double expected, BigDecimal actual) {
-
-        BigDecimal expectedAmount = BigDecimal.valueOf(expected);
+    // Helper method for BigDecimal comparisons
+    private void assertMoneyEquals(BigDecimal expected, BigDecimal actual) {
 
         assertEquals(
                 0,
-                expectedAmount.compareTo(actual),
-                () -> "Expected amount " + expectedAmount + " but was " + actual
+                expected.compareTo(actual),
+                () -> "Expected amount " + expected + " but was " + actual
         );
     }
     @Given("the cart contains {int} pens, {int} notebooks, {int} backpacks, and {int} headphones")
