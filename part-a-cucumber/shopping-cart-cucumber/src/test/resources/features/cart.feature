@@ -1,3 +1,4 @@
+@regression
 Feature: Shopping Cart
 
   As a customer
@@ -7,7 +8,7 @@ Feature: Shopping Cart
   Background:
     Given the cart is empty
 
-
+  @smoke
   Scenario: Add one item to the cart
     When the customer adds 1 "Pen"
     Then the cart should contain 1 "Pen"
@@ -19,7 +20,7 @@ Feature: Shopping Cart
     And the customer adds 2 "Pen"
     Then the cart should contain 3 "Pen"
 
-
+  @smoke
   Scenario: Remove an item from the cart
 
     When the customer adds 1 "Pen"
@@ -32,7 +33,7 @@ Feature: Shopping Cart
   Scenario: Empty cart has zero total
     Then the cart total should be $0.00
 
-
+  @smoke
   Scenario: Calculate subtotal of mixed items
     When the customer adds 2 "Pen"
     And the customer adds 1 "Notebook"
@@ -49,18 +50,18 @@ Feature: Shopping Cart
     When the customer adds 2 "Backpack"
     Then the shipping cost should be $0.00
 
-
+  @negative
   Scenario: Reject zero quantity
     When the customer attempts to add 0 "Pen"
     Then the last action should fail with "Quantity must be at least 1"
 
-
+  @negative
   Scenario: Reject quantity above ten
     When the customer adds 10 "Pen"
     And the customer attempts to add 1 "Pen"
     Then the last action should fail with "Maximum quantity of 10 exceeded for Pen"
 
-
+  @negative
   Scenario: Removed item must not appear in the cart
     When the customer adds 1 "Pen"
     And the customer removes "Pen"
