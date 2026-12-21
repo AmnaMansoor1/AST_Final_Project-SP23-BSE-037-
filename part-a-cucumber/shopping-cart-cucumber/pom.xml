@@ -20,6 +20,13 @@
 
     <dependencies>
 
+        <!-- PicoContainer: Dependency Injection for Cucumber -->
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-picocontainer</artifactId>
+            <version>${cucumber.version}</version>
+            <scope>test</scope>
+        </dependency>
         <!-- Cucumber Java -->
         <dependency>
             <groupId>io.cucumber</groupId>
