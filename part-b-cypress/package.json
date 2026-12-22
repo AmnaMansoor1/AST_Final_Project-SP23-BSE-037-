@@ -1,0 +1,16 @@
+{
+  "name": "part-b-cypress",
+  "version": "1.0.0",
+  "description": "AST Final Lab Project - Part B: Cypress End-to-End Testing on SauceDemo",
+  "private": true,
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:run:task1": "cypress run --spec \"cypress/e2e/task1/**/*.cy.js\"",
+    "cy:run:task2": "cypress run --spec \"cypress/e2e/task2/**/*.cy.js\"",
+    "test": "cypress run"
+  },
+  "devDependencies": {
+    "cypress": "^13.17.0"
+  }
+}
